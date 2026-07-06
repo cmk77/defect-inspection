@@ -1,0 +1,7 @@
+class,imgs,gt_total,det_total,matched,recall_%,mean_iou
+crazing,240,529,5942,404,76.4,0.301
+inclusion,240,737,6042,687,93.2,0.431
+patches,240,689,13568,669,97.1,0.495
+pitted_surface,240,384,3677,311,81.0,0.651
+rolled-in_scale,240,496,22515,447,90.1,0.215
+scratches,240,497,2135,243,48.9,0.160

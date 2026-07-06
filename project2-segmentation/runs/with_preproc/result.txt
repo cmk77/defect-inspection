@@ -1,0 +1,3 @@
+backbone=lightweight
+use_preproc=True
+best_val_iou=0.5092
