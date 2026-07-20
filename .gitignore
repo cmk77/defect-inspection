@@ -8,14 +8,23 @@ __pycache__/
 .env
 secret.json
 
-# 3. AI 모델 웨이트 및 대용량 데이터 (Git LFS로 별도 관리하거나 무시)
+# 3. 대용량/생성 데이터
+#    NEU-DET 데이터와 데모용 학습 가중치는 Docker 이미지 빌드에 필요하므로 예외로 커밋
+data/*
+!data/README.txt
+!data/NEU-DET/
+datasets/
 *.pt
 *.pth
 *.safetensors
 *.onnx
-data/
-datasets/
+!project2-segmentation/runs/with_preproc/best.pt
+!project3-anomaly/bank.pt
 
 # 4. 에디터 설정 파일 (개인 PC 환경 설정)
 .idea/
 .vscode/
+
+# 5. WSL/Windows 메타파일 및 데모 출력
+*Zone.Identifier
+output/

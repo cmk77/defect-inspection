@@ -1,0 +1,12 @@
+.git
+.github
+.claude
+venv
+.venv
+**/__pycache__
+*.pyc
+data/seg_dataset
+data/mvtec
+output
+*.md
+*Zone.Identifier
