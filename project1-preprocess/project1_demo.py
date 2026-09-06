@@ -34,6 +34,13 @@ from paths import find_neu_images, find_neu_annotations
 # XML(PASCAL VOC) 정답 파싱
 # ---------------------------------------------------------------------------
 
+def _ensure_dir(path):
+    """저장 경로의 상위 디렉토리를 만든다(out_prefix에 디렉토리가 포함된 경우)."""
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+
+
 def parse_voc_xml(xml_path):
     """NEU-DET XML에서 결함 박스 추출. 반환: [(x, y, w, h, label), ...]"""
     tree = ET.parse(xml_path)
@@ -71,6 +78,7 @@ def visualize_stages(original, stages, title, save_path):
         ax.axis("off")
     fig.suptitle(title, fontsize=15, fontweight="bold")
     fig.tight_layout()
+    _ensure_dir(save_path)
     fig.savefig(save_path, dpi=110, bbox_inches="tight")
     plt.close(fig)
     print(f"[saved] {save_path}")
@@ -106,6 +114,7 @@ def visualize_detection(original, detections, gt_boxes, gt_best,
         fontsize=12)
     ax.axis("off")
     fig.tight_layout()
+    _ensure_dir(save_path)
     fig.savefig(save_path, dpi=110, bbox_inches="tight")
     plt.close(fig)
     print(f"[saved] {save_path}")
@@ -132,7 +141,8 @@ def main():
                     help="결함이 배경보다 어두울 때(개재물/기공) 지정")
     ap.add_argument("--clahe_clip", type=float, default=3.0)
     ap.add_argument("--min_area", type=int, default=15)
-    ap.add_argument("--out_prefix", default="out")
+    ap.add_argument("--out_prefix", default="output/out",
+                    help="산출물 경로 접두사. 기본은 gitignore 대상인 output/ 아래")
     args = ap.parse_args()
 
     # --image/--xml 미지정 시 NEU 데이터에서 자동 탐색 (inclusion 기본)

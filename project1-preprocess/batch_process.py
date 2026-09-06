@@ -127,7 +127,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--img_root", default=None, help="미지정 시 NEU 자동 탐색")
     ap.add_argument("--ann_root", default=None, help="미지정 시 NEU 자동 탐색")
-    ap.add_argument("--out", default="batch_results")
+    ap.add_argument("--out", default="output/batch_results",
+                    help="CSV 출력 디렉토리. 기본은 gitignore 대상인 output/ 아래")
     ap.add_argument("--limit", type=int, default=0,
                     help="클래스당 최대 처리 이미지 수 (0=전체)")
     args = ap.parse_args()
