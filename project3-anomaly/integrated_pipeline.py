@@ -218,6 +218,9 @@ def make_report(img, p1, p2, p3, verdict, reasons_en, save_path):
     fig.text(0.5, 0.01, "  |  ".join(reasons_en),
              ha="center", fontsize=9)
     fig.tight_layout(rect=[0, 0.04, 1, 0.94])
+    parent = os.path.dirname(save_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     fig.savefig(save_path, dpi=110, bbox_inches="tight")
     plt.close(fig)
     print(f"[saved] {save_path}")
@@ -233,7 +236,8 @@ def main():
     ap.add_argument("--unet", default=None)
     ap.add_argument("--patchcore_bank", default=None)
     ap.add_argument("--backbone", default="lightweight")
-    ap.add_argument("--out", default="report.png")
+    ap.add_argument("--out", default="output/report.png",
+                    help="리포트 저장 경로. 기본은 gitignore 대상인 output/ 아래")
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
